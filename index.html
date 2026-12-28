@@ -1,0 +1,59 @@
+<!doctype html><html lang="ar" dir="rtl" translate="no"><head><meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>حلبة الجزائر</title>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:34rem;margin:auto;padding:1rem}
+h1{border-bottom:4px solid #c8102e}input,select,button{font:inherit;padding:.5rem;margin:.2rem 0}
+form input,form select{width:100%;box-sizing:border-box}article{border-inline-start:5px solid #00703c;padding:.5rem;margin:.7rem 0}b{display:block}</style></head><body>
+<h1>حلبة الجزائر 🇩🇿</h1><p id="hi">مرحبا بيك خويا ولا ختي، ربي ينصر ولادنا وبناتنا!</p>
+<form id="auth"><input name="email" type="email" required placeholder="الإيميل">
+<input name="password" type="password" required minlength="8" placeholder="كلمة السر (8 على الأقل)">
+<button value="in">دخول</button> <button value="up">حساب جديد</button></form>
+<button id="out" hidden>خروج</button><p id="msg"></p>
+<select id="kind"><option value="fight">مواعيد المحترفين</option><option value="local">البطولات المحلية</option></select>
+<div id="list"></div>
+<form id="add" hidden><h2>إضافة أو تعديل</h2>
+<select name="kind"><option value="fight">نزال محترف</option><option value="local">بطولة محلية</option></select>
+<input name="sport" required placeholder="الرياضة"><input name="title" required placeholder="فلان ضد فلان">
+<input name="info" placeholder="البطولة والمكان"><input name="date" type="datetime-local" required>
+<input name="winner" placeholder="الفائز"><input name="result" placeholder="طريقة الفوز">
+<label><input type="checkbox" name="live" style="width:auto"> مباشر الآن</label><br><button>حفظ</button> <button type="reset">إلغاء</button></form>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script>
+const URL_="https://jdxmszajhvjjczyqttrm.supabase.co", KEY="sb_publishable_J29y7tuGnSA3c1LPLvtVgw_2TMJyrE8";
+const db=supabase.createClient(URL_,KEY),$=s=>document.querySelector(s);
+let admin=false,edit=null;
+const say=t=>$("#msg").textContent=t;
+async function load(){
+ const {data,error}=await db.from("events").select("*").eq("kind",$("#kind").value).order("date");
+ if(error)return say("صرا خطأ: "+error.message);
+ $("#list").textContent=data.length?"":"ما كاين حتى حاجة حالياً.";
+ for(const d of data){const a=document.createElement("article");
+  for(const v of [(d.live?"🔴 ":"")+d.title,d.sport+"، "+(d.info||""),new Date(d.date).toLocaleString("ar-DZ"),d.winner&&"🏆 الفائز: "+d.winner,d.result]){
+   if(!v)continue;const b=document.createElement("b");b.textContent=v;a.append(b)}
+  if(admin){const btn=document.createElement("button");btn.textContent="تعديل";btn.onclick=()=>{
+   edit=d.id;const f=$("#add").elements;
+   for(const k of ["kind","sport","title","info","winner","result"])f[k].value=d[k]||"";
+   const t=new Date(d.date);f.date.value=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+   f.live.checked=d.live;$("#add").scrollIntoView()};a.append(btn)}
+  $("#list").append(a)}
+}
+db.auth.onAuthStateChange((_,s)=>setTimeout(async()=>{
+ const u=s?.user;admin=false;
+ if(u){const {data}=await db.from("admins").select("user_id");admin=!!data?.length}
+ $("#auth").hidden=!!u;$("#out").hidden=!u;$("#add").hidden=!admin;
+ $("#hi").textContent=u?"أهلا بيك "+u.email:"مرحبا بيك خويا ولا ختي، ربي ينصر ولادنا وبناتنا!";
+ load()}));
+$("#auth").onsubmit=async e=>{e.preventDefault();const c=Object.fromEntries(new FormData(e.target));
+ const up=e.submitter?.value==="up";
+ const {error}=up?await db.auth.signUp(c):await db.auth.signInWithPassword(c);
+ say(error?error.message:up?"شوف الإيميل تاعك باش تأكد الحساب.":"")};
+$("#out").onclick=()=>db.auth.signOut();
+$("#add").onreset=()=>edit=null;
+$("#add").onsubmit=async e=>{e.preventDefault();const f=e.target.elements,row={};
+ for(const k of ["kind","sport","title","info","winner","result"])row[k]=f[k].value;
+ row.date=new Date(f.date.value).toISOString();row.live=f.live.checked;
+ const {error}=edit?await db.from("events").update(row).eq("id",edit):await db.from("events").insert(row);
+ if(error)return say(error.message);e.target.reset();say("تحفظ ✅");load()};
+$("#kind").onchange=load;
+db.channel("e").on("postgres_changes",{event:"*",schema:"public",table:"events"},load).subscribe();
+</script></body></html>
