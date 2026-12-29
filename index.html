@@ -1,43 +1,46 @@
 <!doctype html><html lang="ar" dir="rtl" translate="no"><head><meta charset="utf-8">
 <meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>حلبة الجزائر</title>
- <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Circuit sportif d'Alger</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
 :root{color-scheme:dark}
 body{font-family:Cairo,sans-serif;max-width:34rem;margin:auto;padding:1rem;color:#eee;background:radial-gradient(circle at top,#3a0508,#0a0a0c 55%) fixed #0a0a0c}
-h1{font-size:2.3rem;font-weight:900;text-align:center;text-shadow:0 0 18px #ff1f1f;border-bottom:4px solid #e10600;padding-bottom:.5rem}
-h1::before{content:"🐺";display:block;font-size:4.5rem;filter:drop-shadow(0 0 16px #ff8c00)}
+h1{font-size:2rem;font-weight:900;text-align:center;text-shadow:0 0 18px #ff1f1f;border-bottom:4px solid #e10600}
+#wolf{display:block;width:11rem;margin:auto;filter:drop-shadow(0 0 14px #e10600)}
 #hi{text-align:center;font-weight:700;color:#ffb020}
 input,select,button{font:inherit;padding:.6rem;margin:.25rem 0;border-radius:4px;border:1px solid #55151a;background:#17171b;color:#eee}
-button{background:linear-gradient(135deg,#e10600,#6e0000);border:0;font-weight:900;padding:.6rem 1.4rem}
-button:active{transform:scale(.95)}
-input:focus,select:focus{outline:2px solid #ff8c00}
-form input,form select,#kind{width:100%;box-sizing:border-box}
-article{background:#141418;border-inline-start:6px solid #e10600;padding:.8rem;margin:.9rem 0;box-shadow:0 0 14px #e1060055}
-article b:first-child{font-size:1.25rem;font-weight:900;color:#ffb020}
+button{background:#b00000;border:0;font-weight:900}
+form input,form select,#kind,#q{width:100%;box-sizing:border-box}
+article{background:#141418;border-inline-start:6px solid #e10600;padding:.8rem;margin:.9rem 0}
 b{display:block}a{color:#ffb020;font-weight:700}
+.sp{display:grid;gap:.6rem;text-align:center}.sp a{background:#8f0000;padding:.8rem;color:#fff}
 </style></head><body>
-
-<h1>حلبة الجزائر 🇩🇿</h1><p id="hi">مرحبا بيك خويا ولا ختي، ربي ينصر ولادنا وبناتنا!</p>
+<svg id="wolf" viewBox="0 0 200 200">
+<path fill="#9aa0a8" d="M25 12L70 52L100 44L130 52L175 12L170 85L190 120L150 140L125 178L100 192L75 178L50 140L10 120L30 85Z"/>
+<path fill="#3b3e45" d="M36 30L66 58L40 76ZM164 30L134 58L160 76ZM100 44L116 96L100 150L84 96Z"/>
+<path fill="#e8e8ea" d="M30 122L72 112L100 150L128 112L170 122L144 134L122 172L100 186L78 172L56 134Z"/>
+<path fill="#ff9d00" d="M50 88L86 101L62 107ZM150 88L114 101L138 107Z"/>
+<path fill="#111" d="M86 142h28l-14 17ZM78 163L100 169L122 163L100 181Z"/></svg>
+<h1>Circuit sportif d'Alger 🇩🇿</h1><p id="hi">مرحبا بيك خويا ولا ختي، ربي ينصر ولادنا وبناتنا!</p>
 <form id="auth"><input name="email" type="email" required placeholder="الإيميل">
-<input name="password" type="password" required minlength="8" placeholder="كلمة السر (8 على الأقل)">
+<input name="password" type="password" required minlength="8" placeholder="كلمة السر">
 <button value="in">دخول</button> <button value="up">حساب جديد</button></form>
 <button id="out" hidden>خروج</button><p id="msg"></p>
 <select id="kind"><option value="fight">مواعيد المحترفين</option><option value="local">البطولات المحلية</option></select>
+<input id="q" placeholder="🔎 اكتب اسم المقاتل ولا النزال">
 <div id="list"></div>
- <h2>🐺 اختار الرياضة تاعك</h2>
-<p style="display:grid;gap:.6rem;text-align:center">
-<a style="background:#8f0000;padding:.8rem" target="_blank" href="https://www.sportdata.org/karate/set-online/index.php">🥋 كاراتيه</a>
-<a style="background:#8f0000;padding:.8rem" target="_blank" href="https://www.sportdata.org/kickboxing/set-online/index.php">🥊 كيك بوكسينغ</a>
-<a style="background:#8f0000;padding:.8rem" target="_blank" href="https://www.sportdata.org/ju-jitsu/set-online/">🤼 جوجيتسو</a>
-<a style="background:#8f0000;padding:.8rem" target="_blank" href="https://www.sportdata.org">⚔️ رياضات أخرى</a>
-</p>
+<h2>🐺 اختار الرياضة تاعك</h2>
+<p class="sp">
+<a target="_blank" href="https://www.sportdata.org/karate/set-online/index.php">🥋 كاراتيه</a>
+<a target="_blank" href="https://www.sportdata.org/kickboxing/set-online/index.php">🥊 كيك بوكسينغ</a>
+<a target="_blank" href="https://www.sportdata.org/ju-jitsu/set-online/">🤼 جوجيتسو</a>
+<a target="_blank" href="https://www.sportdata.org">⚔️ رياضات أخرى</a></p>
 <form id="add" hidden><h2>إضافة أو تعديل</h2>
 <select name="kind"><option value="fight">نزال محترف</option><option value="local">بطولة محلية</option></select>
 <input name="sport" required placeholder="الرياضة"><input name="title" required placeholder="فلان ضد فلان">
 <input name="info" placeholder="البطولة والمكان"><input name="date" type="datetime-local" required>
-<input name="winner" placeholder="الفائز"><input name="result" placeholder="طريقة الفوز">
+<input name="winner" placeholder="الفائز"><input name="result" placeholder="طريقة الفوز أو رابط النتائج">
 <label><input type="checkbox" name="live" style="width:auto"> مباشر الآن</label><br><button>حفظ</button> <button type="reset">إلغاء</button></form>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 <script>
@@ -45,19 +48,23 @@ const URL_="https://jdxmszajhvjjczyqttrm.supabase.co", KEY="sb_publishable_J29y7
 const db=supabase.createClient(URL_,KEY),$=s=>document.querySelector(s);
 let admin=false,edit=null;
 const say=t=>$("#msg").textContent=t;
+const filter=()=>{for(const a of document.querySelectorAll("article"))a.hidden=!a.textContent.toLowerCase().includes($("#q").value.trim().toLowerCase())};
+$("#q").oninput=filter;
 async function load(){
  const {data,error}=await db.from("events").select("*").eq("kind",$("#kind").value).order("date");
  if(error)return say("صرا خطأ: "+error.message);
  $("#list").textContent=data.length?"":"ما كاين حتى حاجة حالياً.";
  for(const d of data){const a=document.createElement("article");
-  for(const v of [(d.live?"🔴 ":"")+d.title,d.sport+"، "+(d.info||""),new Date(d.date).toLocaleString("ar-DZ"),d.winner&&"🏆 الفائز: "+d.winner,d.result]){
-      if(!v)continue;const link=/^https:/.test(v),b=document.createElement(link?"a":"b");b.textContent=link?"📊 شوف النتائج":v;if(link){b.href=v;b.target="_blank"}a.append(b)}
+  const state=d.live?"🔴 مباشر":d.winner?"✅ خلص":new Date(d.date)>new Date()?"⏳ مازال":"ما بانتش النتيجة";
+  for(const v of [d.title,state,d.sport+"، "+(d.info||""),new Date(d.date).toLocaleString("ar-DZ"),d.winner&&"🏆 الفائز: "+d.winner,d.result]){
+   if(!v)continue;const link=/^https:/.test(v),b=document.createElement(link?"a":"b");b.textContent=link?"📊 شوف النتائج":v;if(link){b.href=v;b.target="_blank"}a.append(b)}
   if(admin){const btn=document.createElement("button");btn.textContent="تعديل";btn.onclick=()=>{
    edit=d.id;const f=$("#add").elements;
    for(const k of ["kind","sport","title","info","winner","result"])f[k].value=d[k]||"";
    const t=new Date(d.date);f.date.value=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,16);
    f.live.checked=d.live;$("#add").scrollIntoView()};a.append(btn)}
   $("#list").append(a)}
+ filter();
 }
 db.auth.onAuthStateChange((_,s)=>setTimeout(async()=>{
  const u=s?.user;admin=false;
@@ -78,38 +85,4 @@ $("#add").onsubmit=async e=>{e.preventDefault();const f=e.target.elements,row={}
  if(error)return say(error.message);e.target.reset();say("تحفظ ✅");load()};
 $("#kind").onchange=load;
 db.channel("e").on("postgres_changes",{event:"*",schema:"public",table:"events"},load).subscribe();
-</script>
-<style>
-h1::before{content:none}
-#wolf{display:block;width:11rem;margin:auto;filter:drop-shadow(0 0 14px #e10600)}
-#q{width:100%;box-sizing:border-box;border:2px solid #e10600}
-</style>
-<script>
-document.querySelector("h1").insertAdjacentHTML("beforebegin",`<svg id="wolf" viewBox="0 0 200 200" aria-label="ذئب">
-<path fill="#9aa0a8" d="M25 12L70 52L100 44L130 52L175 12L170 85L190 120L150 140L125 178L100 192L75 178L50 140L10 120L30 85Z"/>
-<path fill="#3b3e45" d="M36 30L66 58L40 76ZM164 30L134 58L160 76ZM100 44L116 96L100 150L84 96Z"/>
-<path fill="#e8e8ea" d="M30 122L72 112L100 150L128 112L170 122L144 134L122 172L100 186L78 172L56 134Z"/>
-<path fill="#ff9d00" d="M50 88L86 101L62 107ZM150 88L114 101L138 107Z"/>
-<path fill="#111" d="M68 95l6 3-4 8ZM132 95l-6 3 4 8ZM86 142h28l-14 17ZM78 163L100 169L122 163L100 181Z"/>
-<path fill="#fff" d="M82 164l5 12 5-10ZM118 164l-5 12-5-10Z"/></svg>`);
-const list=document.querySelector("#list");
-list.insertAdjacentHTML("beforebegin",'<input id="q" placeholder="🔎 اكتب اسم المقاتل ولا النزال"><p id="none"></p>');
-const q=document.querySelector("#q");
-function filter(){
- let n=0;
- const all=list.querySelectorAll("article");
- for(const a of all){
-  if(!a.querySelector(".st")){
-   const t=a.textContent;
-   const s=t.includes("🔴")?"🔴 راهو مباشر":t.includes("🏆")?"✅ خلص":"⏳ ما بانتش النتيجة";
-   a.insertAdjacentHTML("beforeend",'<p class="st">'+s+'</p>');
-  }
-  a.hidden=!a.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
-  if(!a.hidden)n++;
- }
- document.querySelector("#none").textContent=q.value&&!n?"ما لقيتوش هنا، جرب أزرار Sportdata.":"";
-}
-q.oninput=filter;
-new MutationObserver(filter).observe(list,{childList:true});
-filter();
 </script></body></html>
