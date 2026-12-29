@@ -77,4 +77,38 @@ $("#add").onsubmit=async e=>{e.preventDefault();const f=e.target.elements,row={}
  if(error)return say(error.message);e.target.reset();say("تحفظ ✅");load()};
 $("#kind").onchange=load;
 db.channel("e").on("postgres_changes",{event:"*",schema:"public",table:"events"},load).subscribe();
+</script>
+<style>
+h1::before{content:none}
+#wolf{display:block;width:11rem;margin:auto;filter:drop-shadow(0 0 14px #e10600)}
+#q{width:100%;box-sizing:border-box;border:2px solid #e10600}
+</style>
+<script>
+document.querySelector("h1").insertAdjacentHTML("beforebegin",`<svg id="wolf" viewBox="0 0 200 200" aria-label="ذئب">
+<path fill="#9aa0a8" d="M25 12L70 52L100 44L130 52L175 12L170 85L190 120L150 140L125 178L100 192L75 178L50 140L10 120L30 85Z"/>
+<path fill="#3b3e45" d="M36 30L66 58L40 76ZM164 30L134 58L160 76ZM100 44L116 96L100 150L84 96Z"/>
+<path fill="#e8e8ea" d="M30 122L72 112L100 150L128 112L170 122L144 134L122 172L100 186L78 172L56 134Z"/>
+<path fill="#ff9d00" d="M50 88L86 101L62 107ZM150 88L114 101L138 107Z"/>
+<path fill="#111" d="M68 95l6 3-4 8ZM132 95l-6 3 4 8ZM86 142h28l-14 17ZM78 163L100 169L122 163L100 181Z"/>
+<path fill="#fff" d="M82 164l5 12 5-10ZM118 164l-5 12-5-10Z"/></svg>`);
+const list=document.querySelector("#list");
+list.insertAdjacentHTML("beforebegin",'<input id="q" placeholder="🔎 اكتب اسم المقاتل ولا النزال"><p id="none"></p>');
+const q=document.querySelector("#q");
+function filter(){
+ let n=0;
+ const all=list.querySelectorAll("article");
+ for(const a of all){
+  if(!a.querySelector(".st")){
+   const t=a.textContent;
+   const s=t.includes("🔴")?"🔴 راهو مباشر":t.includes("🏆")?"✅ خلص":"⏳ ما بانتش النتيجة";
+   a.insertAdjacentHTML("beforeend",'<p class="st">'+s+'</p>');
+  }
+  a.hidden=!a.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+  if(!a.hidden)n++;
+ }
+ document.querySelector("#none").textContent=q.value&&!n?"ما لقيتوش هنا، جرب أزرار Sportdata.":"";
+}
+q.oninput=filter;
+new MutationObserver(filter).observe(list,{childList:true});
+filter();
 </script></body></html>
