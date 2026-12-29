@@ -11,6 +11,7 @@ form input,form select{width:100%;box-sizing:border-box}article{border-inline-st
 <button id="out" hidden>خروج</button><p id="msg"></p>
 <select id="kind"><option value="fight">مواعيد المحترفين</option><option value="local">البطولات المحلية</option></select>
 <div id="list"></div>
+ <p><a href="https://www.sportdata.org" target="_blank">📊 نتائج Sportdata</a></p>
 <form id="add" hidden><h2>إضافة أو تعديل</h2>
 <select name="kind"><option value="fight">نزال محترف</option><option value="local">بطولة محلية</option></select>
 <input name="sport" required placeholder="الرياضة"><input name="title" required placeholder="فلان ضد فلان">
@@ -29,7 +30,7 @@ async function load(){
  $("#list").textContent=data.length?"":"ما كاين حتى حاجة حالياً.";
  for(const d of data){const a=document.createElement("article");
   for(const v of [(d.live?"🔴 ":"")+d.title,d.sport+"، "+(d.info||""),new Date(d.date).toLocaleString("ar-DZ"),d.winner&&"🏆 الفائز: "+d.winner,d.result]){
-   if(!v)continue;const b=document.createElement("b");b.textContent=v;a.append(b)}
+      if(!v)continue;const link=/^https:/.test(v),b=document.createElement(link?"a":"b");b.textContent=link?"📊 شوف النتائج":v;if(link){b.href=v;b.target="_blank"}a.append(b)}
   if(admin){const btn=document.createElement("button");btn.textContent="تعديل";btn.onclick=()=>{
    edit=d.id;const f=$("#add").elements;
    for(const k of ["kind","sport","title","info","winner","result"])f[k].value=d[k]||"";
